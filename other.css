@@ -1,0 +1,1194 @@
+/* ==========================================================================
+   メイヘン LP — style.css
+   Design tokens extracted from Figma:
+   --green   #009f42  (primary brand green)
+   --lime    #b4ee64  (accent / highlight)
+   --yellow  #ffd300  (secondary accent, used sparingly)
+   --gray    #c2c2c2  (caution tag bg)
+   --black   #000000 / #1a1a1a (headings, "気をつけたい" text)
+   Font: Noto Sans JP (weights 400/500/700/800/900)
+   Base mobile canvas: 375px (from Figma "SP" frame) — scaled responsively.
+   ========================================================================== */
+
+:root {
+  --green: #009f42;
+  --green-dark: #00812f;
+  --lime: #b4ee64;
+  --yellow: #ffd300;
+  --gray: #c2c2c2;
+  --black: #171717;
+  --white: #ffffff;
+  --radius-lg: 30px;
+  --radius-md: 20px;
+  --radius-sm: 10px;
+  --max-w: 1120px;
+  --header-h: 60px;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select { font-family: inherit; }
+
+.accent-lime { color: var(--lime); }
+.accent-green { color: var(--green); }
+
+/* ---------- Placeholder blocks for images to be added later ---------- */
+.ph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg, #f4f4f4, #f4f4f4 10px, #ececec 10px, #ececec 20px);
+  border: 2px dashed #c9c9c9;
+  border-radius: 16px;
+  color: #9a9a9a;
+  font-size: 2rem;
+  overflow: hidden;
+}
+.ph::after {
+  content: attr(data-ph);
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 500;
+  color: #9a9a9a;
+  background: rgba(255,255,255,.85);
+  padding: 2px 4px;
+  line-height: 1.3;
+}
+.inline-ph {
+  display: inline-flex;
+  padding: 0 .6em;
+  height: 1.3em;
+  border-radius: 8px;
+  font-size: .55em;
+  vertical-align: middle;
+  color: var(--green);
+  font-weight: 900;
+}
+.inline-ph::after { display:none; }
+
+/* ---------- Real illustration/icon images (replaces .ph placeholder look) ---------- */
+.illust {
+  background: none;
+  border: none;
+  overflow: visible;
+}
+.illust::after { display: none; }
+.illust img,
+.illust svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* logo mark image is sized to its own aspect ratio rather than stretched to
+   fill the wrapper */
+.meihen-logo-mark.illust img,
+.side-logo.illust img,
+.inline-ph.illust img {
+  width: auto;
+  max-width: 100%;
+  height: 70%;
+  object-fit: contain;
+}
+.pill-icon.illust {
+  background: none;
+  border-radius: 0;
+}
+.pill-icon.illust img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+/* SPのみ：ヒーローを過ぎたらヘッダーの色を切り替える（Figma注記対応） */
+.site-header.is-scrolled {
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+.site-header.is-scrolled .logo { color: var(--green); }
+
+/* Force header to stay green on the form page */
+body.form-page .site-header.is-scrolled {
+  background: var(--green);
+}
+body.form-page .site-header.is-scrolled .logo {
+  color: var(--white);
+}
+body.form-page .site-header.is-scrolled .btn-outline-small {
+  background: var(--white);
+  color: var(--green);
+  border-color: var(--white);
+}
+.site-header.is-scrolled .btn-outline-small {
+  background: var(--white);
+  color: var(--green);
+  border-color: var(--green);
+}
+.header-inner {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  color: var(--white);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+.btn-outline-small {
+  background: var(--white);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 6px 16px;
+  white-space: nowrap;
+}
+
+main { padding-top: var(--header-h); }
+
+/* ==========================================================================
+   Page shell — split-screen desktop layout
+   Mobile: normal single-column flow (aside hidden, no special scroll box)
+   Desktop (1024px+): left illustration panel fixed, right LP scrolls alone
+   ========================================================================== */
+.page-shell { display: block; }
+.side-panel { display: none; }
+.lp-scroll { display: block; }
+
+.section-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 60px 23px;
+  position: relative;
+}
+
+/* ==========================================================================
+   Section titles / eyebrows (shared)
+   ========================================================================== */
+.eyebrow {
+  display: block;
+  width: fit-content;
+  background: var(--green);
+  border: none;
+  color: var(--white);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 5px 20px 5px 24px;
+  border-radius: 0 30px 30px 0;
+  margin: 0 auto 14px 0;
+}
+.eyebrow-white {
+  display: block;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 22px;
+  padding: 0;
+  border-radius: 0;
+  margin: 0 0 8px;
+  text-align: center;
+}
+.section-heading {
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 0 0 20px;
+  letter-spacing: -.5px;
+}
+.heading-white { color: var(--white); }
+
+/* ==========================================================================
+   HERO / MV
+   ========================================================================== */
+.mv {
+  position: relative;
+  background: var(--green);
+  padding: 40px 20px 0;
+  overflow: visible;
+}
+.mv-badge {
+  display: inline-block;
+  background: var(--white);
+  color: var(--green);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 5px 20px 5px 24px;
+  border-radius: 0 30px 30px 0;
+  margin-bottom: 24px;
+}
+.mv-inner { max-width: var(--max-w); margin: 0 auto; text-align: center; }
+.mv-heading {
+  color: var(--white);
+  font-weight: 800;
+  margin: 0 0 24px;
+  line-height: 1.15;
+}
+.mv-heading .line1 { display: block; margin-bottom: 6px; }
+.mv-heading .txt-lg { font-size: clamp(38px, 8vw, 64px); font-weight: 900; }
+.mv-heading .txt-md { font-size: clamp(28px, 6vw, 48px); font-weight: 600; }
+.mv-heading .line2 { display: block; font-size: clamp(40px, 9vw, 72px); font-weight: 900; letter-spacing: -2px; }
+
+.mv-sub {
+  color: var(--white);
+  font-weight: 700;
+  font-size: clamp(15px, 3vw, 19px);
+  margin: 0 auto 32px;
+  max-width: 480px;
+}
+
+.mv-illustration {
+  width: min(65%, 260px);
+  aspect-ratio: 5/4;
+  margin: 0 auto 20px;
+  font-size: 4rem;
+  border-radius: 24px;
+}
+
+/* mv-scroll: horizontal rule spanning between the two people illustrations,
+   with the 'Scroll' label sitting vertically centred on top of it. */
+.mv-scroll {
+  flex: 1;                 /* fills remaining width between illustrations */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  min-width: 0;
+}
+/* Full-width horizontal line drawn via ::before — more reliable than a span */
+.mv-scroll::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+}
+/* The <span class="scroll-line"> is now hidden; ::before handles the line */
+.scroll-line {
+  display: none;
+}
+/* 'Scroll' text sits centred on the line, rotated vertically */
+.scroll-text {
+  position: relative;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  color: var(--lime);
+  font-size: 12px;
+  letter-spacing: 2px;
+  /* small background gap so the line doesn't bleed through the text */
+  background: var(--green);
+  padding: 6px 0;
+}
+.worries-scroll::before { background: rgba(0, 0, 0, 0.15); }
+
+.mv-people {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 0;
+  /* no extra gap — people-ph and mv-scroll will share the space naturally */
+}
+/* People illustrations — enlarged to match Figma proportions */
+.people-ph {
+  width: clamp(100px, 27vw, 145px);
+  height: clamp(130px, 34vw, 180px);
+  flex-shrink: 0;
+  border-radius: 20px 20px 60px 60px;
+}
+
+/* ==========================================================================
+   About / とは？ (service intro on lime background)
+   ========================================================================== */
+.about-service {
+  background: var(--lime);
+  text-align: center;
+  padding-bottom: 1px;
+}
+.about-service .section-inner { padding-top: 30px; }
+.meihen-logo-mark {
+  display: inline-flex;
+  height: 62px;
+  min-width: 200px;
+  padding: 0 20px;
+  margin: 0 auto 10px;
+  font-weight: 900;
+  font-size: 30px;
+  color: var(--green);
+}
+.meihen-logo-mark.small { height: 44px; font-size: 20px; min-width: 140px; }
+.meihen-logo-mark.light { color: var(--white); }
+.about-heading {
+  font-size: clamp(30px, 6vw, 40px);
+  font-weight: 900;
+  color: var(--green);
+  margin: 0 0 20px;
+}
+.about-lead {
+  font-weight: 700;
+  font-size: clamp(18px, 3.5vw, 24px);
+  margin: 0 0 30px;
+}
+.pill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.pill-card {
+  background: var(--white);
+  border-radius: 30px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.pill-card strong { color: var(--green); font-size: 20px; margin-left: 4px; }
+.pill-icon { width: 40px; height: 40px; font-size: 22px; border-radius: 50%; }
+
+/* ==========================================================================
+   お悩み / Worries
+   ========================================================================== */
+.worries { background: var(--white); text-align: center; }
+.worries-heading { font-size: 22px; color: var(--black); }
+.worries-heading-l1 { font-size: 22px; color: var(--black); }
+.worries-heading-l2 { font-size: 25px; color: var(--green); display: inline-block; margin-top: 6px; }
+.worry-cards {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  margin: 30px auto 40px;
+}
+.worry-card {
+  background: var(--white);
+  box-shadow: 0px 2px 3px rgba(0,0,0,.2);
+  border-radius: 30px;
+  padding: 24px 20px 30px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.worry-ph { width: 100%; height: 130px; font-size: 3rem; margin-bottom: 16px; }
+.worries-guide {
+  width: min(40%, 130px);
+  aspect-ratio: 3/4;
+  margin: 20px auto 0;
+  font-size: 2.5rem;
+}
+.worry-card p { font-weight: 500; font-size: 16px; margin: 0; line-height: 25px; }
+.worry-card p strong { color: var(--green); font-weight: 700; }
+.worries-footer { font-weight: 700; font-size: 22px; margin-bottom: 20px; }
+.worries-footer .accent-green { color: var(--green); }
+
+/* ==========================================================================
+   3つの選択 / Choices
+   ========================================================================== */
+.choices { background: var(--green); text-align: center; padding-top: 1px; }
+.choices-title { font-size: 0; }
+.choices-title-num { font-size: clamp(37px, 13.3vw, 50px); }
+.choices-title-rest { font-size: clamp(30px, 10.7vw, 40px); }
+.choices .section-inner { padding-top: 50px; }
+.choice-cards {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  margin-top: 40px;
+}
+.choice-card {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 56px 24px 32px;
+  text-align: center;
+  overflow: visible;
+}
+.choice-card-head {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 10px 18px 14px;
+  border-radius: 24px;
+  width: max-content;
+  max-width: 88%;
+}
+.choice-card-head::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid var(--lime);
+}
+.choice-title {
+  color: var(--green);
+  font-weight: 900;
+  font-size: clamp(44px, 16vw, 60px);
+  margin: 0 0 20px;
+  line-height: 1.2;
+}
+.choice-tag {
+  display: inline-block;
+  border-radius: 0 30px 30px 0;
+  padding: 5px 22px;
+  font-weight: 500;
+  font-size: 14px;
+  margin: 18px 0 14px;
+  align-self: flex-start;
+}
+.choice-tag-good { background: var(--green); color: var(--white); }
+.choice-tag-bad { background: var(--gray); color: var(--white); }
+.choice-tag-dark { background: #000; color: var(--lime); }
+.check-list, .method-list {
+  text-align: left;
+  max-width: 300px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.check-list li {
+  position: relative;
+  padding-left: 26px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.check-list.good li { color: var(--green); }
+.check-list.good li::before {
+  content: "✓";
+  position: absolute; left: 0; top: -1px;
+  width: 16px; height: 16px;
+  background: var(--lime);
+  border-radius: 3px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.check-list.bad li { color: var(--black); font-weight: 400; font-size: 14px; }
+.check-list.bad li::before {
+  content: "！";
+  position: absolute; left: 0; top: -1px;
+  width: 16px; height: 16px;
+  background: #f2f2f2;
+  border-radius: 3px;
+  color: #999;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.method-list { counter-reset: none; margin-bottom: 8px; }
+.method-list li { font-weight: 500; font-size: 15px; }
+
+/* ==========================================================================
+   手続き喚起 / Urge section
+   ========================================================================== */
+.urge {
+  background: #000;
+  color: var(--white);
+  text-align: center;
+}
+.urge-inner { padding-top: 40px; padding-bottom: 40px; }
+.urge-lead { font-weight: 700; font-size: 22px; margin: 0 0 16px; }
+.urge-lead-bottom { margin-top: 16px; }
+.urge-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 54px;
+  margin: 0 auto 16px;
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 40px;
+  border-radius: 20px;
+  padding: 0;
+}
+.urge-heading { font-size: clamp(44px, 16vw, 60px); font-weight: 700; margin: 0; line-height: 1.12; color: var(--lime); }
+.urge-card {
+  background: var(--white);
+  border-radius: 30px;
+  box-shadow: 0px 4px 2px rgba(0,0,0,.25);
+  max-width: 330px;
+  margin: 30px auto 0;
+  padding: 27px 24px 26px;
+}
+.urge-card p {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--black);
+  margin: 0;
+  line-height: 25px;
+}
+.urge-card p strong { font-weight: 700; font-size: 18px; }
+
+/* ==========================================================================
+   名義変更はメイヘン / deadline section
+   ========================================================================== */
+.deadline { background: var(--white); text-align: center; }
+.tagline { font-weight: 700; font-size: 22px; margin: 0 0 30px; color: var(--black); }
+.tagline .accent-green { color: var(--green); font-size: 25px; }
+#deadline > .section-inner > .section-heading { font-size: 30px; font-weight: 700; color: var(--black); }
+.deadline-card {
+  background: #e5e5e5;
+  color: var(--black);
+  border-radius: 0;
+  padding: 40px 24px;
+  margin-top: 10px;
+}
+.deadline-title { font-size: clamp(32px, 11vw, 40px); font-weight: 700; line-height: 1.3; margin: 0 0 20px; color: var(--black); }
+.deadline-title .accent-green { color: var(--green); font-size: 1.125em; }
+.deadline-ph { width: 140px; height: 100px; margin: 0 auto 20px; font-size: 2.5rem; }
+.deadline-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 205px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 22px;
+  border-radius: 30px;
+  padding: 10px 20px;
+  margin-bottom: 30px;
+}
+.deadline-note {
+  background: var(--green);
+  color: var(--white);
+  border-radius: 0;
+  padding: 7px 16px;
+  font-weight: 500;
+  font-size: 12px;
+  display: block;
+  margin: 0 0 24px;
+  width: 100%;
+}
+.deadline-detail {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--black);
+  max-width: 480px;
+  margin: 0 auto 30px;
+  text-align: left;
+}
+.deadline-detail .accent-green { color: var(--green); }
+.cost-cards { display: grid; gap: 20px; grid-template-columns: 1fr; text-align: left; }
+.cost-card {
+  background: var(--black);
+  color: var(--white);
+  border-radius: 30px;
+  padding: 24px 22px;
+  min-height: 160px;
+}
+.cost-title { color: var(--green); font-weight: 700; font-size: 18px; margin: 0 0 10px; }
+.cost-body { font-size: 16px; color: var(--white); margin: 0; }
+.omakase-text { font-size: clamp(30px, 11vw, 40px); font-weight: 800; color: var(--green); margin: 0; }
+
+/* ==========================================================================
+   フルサポートプラン / full support plan
+   ========================================================================== */
+.full-support {
+  position: relative;
+  background-color: var(--green);
+  overflow: hidden;
+  text-align: center;
+  color: var(--white);
+}
+.full-support > .section-inner { position: relative; z-index: 1; }
+.full-support > .section-inner > .section-heading { font-size: 22px; color: var(--white); }
+.full-support .section-heading-dark { font-size: 22px; color: var(--black); }
+.full-support .tagline { color: var(--white); font-weight: 800; font-size: 30px; margin: 0 0 20px; }
+.feature-blocks { display: grid; gap: 20px; grid-template-columns: 1fr; margin: 30px 0 40px; }
+.feature-block {
+  background: var(--lime);
+  border-radius: var(--radius-lg);
+  padding: 31px 20px 30px;
+}
+.feature-block h3 { font-size: 22px; font-weight: 700; margin: 0 0 16px; color: var(--green); }
+.feature-block:nth-child(3) h3 { font-size: 20px; }
+.feature-ph { width: 100px; height: 74px; margin: 0 auto 16px; font-size: 2.2rem; }
+.feature-block p { font-size: 16px; color: var(--black); max-width: 294px; margin: 0 auto; line-height: 1.55; }
+
+.pricing-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 30px 24px;
+  max-width: 380px;
+  margin: 0 auto 30px;
+  color: var(--black);
+}
+.pricing-plan-name { font-weight: 700; font-size: 30px; margin: 10px 0 20px; }
+.pricing-plan-name .accent-green { color: var(--green); }
+.pricing-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.badge-round {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+.price-num { font-size: 74px; font-weight: 900; color: var(--black); line-height: 1; }
+.price-unit { font-size: 40px; font-weight: 900; color: var(--black); }
+.price-tax { width: 100%; font-size: 10px; color: #888; }
+.pricing-card hr { border: none; border-top: 1px solid #eee; margin: 0 0 20px; }
+.pricing-desc { font-size: 16px; color: var(--black); margin: 0; }
+.closing-note { font-size: 16px; color: var(--black); font-weight: 500; max-width: 305px; margin: 30px auto 0; line-height: 1.55; }
+.closing-note .accent-green { color: var(--green); font-size: 18px; font-weight: 700; }
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 380px;
+  margin: 0 auto 20px;
+}
+.btn-primary, .btn-secondary {
+  display: block;
+  padding: 17px 20px;
+  border-radius: 14px;
+  border: 3px solid var(--white);
+  font-weight: 700;
+  font-size: 22px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.btn-primary { background: #ffed28; color: var(--black); }
+.btn-primary:hover { background: #ffe000; }
+.btn-secondary { background: var(--lime); color: var(--green); }
+.btn-block { width: 100%; }
+.btn-mini {
+  background: var(--green);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0 14px;
+  height: 48px;
+}
+
+.accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 330px;
+  height: 30px;
+  margin: 0 auto;
+  background: var(--green);
+  border: 1px solid var(--white);
+  border-radius: 15px;
+  padding: 0 16px;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--white);
+}
+.accordion-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.chev { display: inline-block; font-size: 10px; transition: transform .2s; }
+.accordion-panel { max-width: 330px; margin: 12px auto 0; font-size: 13px; color: var(--white); text-align: left; padding: 0 4px; }
+
+.service-blocks { display: grid; gap: 26px; grid-template-columns: 1fr; margin-top: 40px; }
+.service-block {
+  background: var(--green);
+  border: 2px solid var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 20px;
+  text-align: center;
+}
+.service-eyebrow {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 6px 20px;
+  margin-bottom: 16px;
+  min-width: 150px;
+}
+.service-block h3 { font-size: 30px; font-weight: 700; color: var(--lime); margin: 0 0 14px; }
+.service-block h3 .service-h3-sub { font-size: 22px; }
+.service-block > p { font-size: 16px; color: var(--white); margin: 0 0 20px; }
+.service-note {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 12px 13px;
+  font-size: 14px;
+  color: var(--black);
+  min-height: 88px;
+  margin-bottom: 16px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   始め方 / How to start (timeline)
+   ========================================================================== */
+.how-to-start { background: var(--white); text-align: center; }
+.steps { display: flex; flex-direction: column; gap: 8px; max-width: 380px; margin: 30px auto 0; text-align: center; list-style: none; padding: 0; }
+.step {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0px 4px 2px rgba(0,0,0,.25);
+  padding: 29px 20px 27px;
+  margin-bottom: 22px;
+}
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -22px;
+  transform: translateX(-50%) rotate(180deg);
+  width: 0; height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 12px solid var(--green);
+}
+.step:last-child { background: var(--green); color: var(--white); margin-bottom: 0; }
+.step h3 { font-size: 22px; font-weight: 700; margin: 0 0 16px; }
+.step:first-child h3 .step-h3-lead { font-size: 22px; }
+.step:first-child h3 .step-h3-accent { font-size: 26px; color: var(--green); font-weight: 700; }
+.step-divider { border: none; border-top: 1px solid #ddd; width: 100%; max-width: 284px; margin: 0 auto 16px; }
+.step:last-child .step-divider { border-top-color: rgba(255,255,255,.4); }
+.step p { font-size: 16px; color: var(--black); margin: 0 0 16px; }
+.step:last-child p { color: var(--white); }
+
+/* ==========================================================================
+   よくある質問 / FAQ accordion
+   ========================================================================== */
+.faq { background: #e5e5e5; text-align: center; }
+.faq > .section-inner > .section-heading { font-size: 30px; font-weight: 800; color: var(--black); }
+.faq-list { max-width: 700px; margin: 30px auto 0; text-align: left; display: flex; flex-direction: column; gap: 16px; }
+.faq-item { background: var(--white); border-radius: 10px; overflow: hidden; }
+.faq-q {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: left;
+  color: var(--black);
+}
+.faq-q .chev { margin-left: auto; }
+.q-badge {
+  flex: none;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+}
+.faq-a { padding: 0 18px 18px 58px; font-size: 13px; color: #555; }
+.faq-a p { margin: 0; }
+
+/* ==========================================================================
+   訴求 / Final CTA
+   ========================================================================== */
+.final-cta {
+  position: relative;
+  background: var(--green);
+  color: var(--white);
+  text-align: center;
+  overflow: hidden;
+}
+.final-cta > .section-inner { position: relative; z-index: 1; }
+.final-cta-heading { font-size: 26px; font-weight: 800; margin: 0 0 20px; line-height: 1.35; }
+.final-cta-heading .accent-lime { color: var(--lime); }
+.final-cta-heading .line1 { font-size: 30px; display: block; }
+.final-cta-body { font-size: 16px; color: var(--white); margin: 0 0 30px; }
+.final-cta-illustration {
+  width: min(60%, 220px);
+  aspect-ratio: 5/4;
+  margin: 30px auto 0;
+  font-size: 4rem;
+}
+
+/* ==========================================================================
+   資料請求フォーム / Request form
+   ========================================================================== */
+/* ==========================================================================
+   サンクスページ / Thank-you page
+   ========================================================================== */
+.thankyou { background: #fafafa; text-align: center; min-height: calc(100vh - var(--header-h)); }
+.thankyou-check {
+  width: 64px; height: 64px;
+  margin: 0 auto 24px;
+}
+
+/* ==========================================================================
+   資料請求フォーム / Request form
+   ========================================================================== */
+/* ==========================================================================
+   サンクスページ / Thank-you page
+   ========================================================================== */
+.thankyou { background: #fafafa; text-align: center; padding-top: 60px; min-height: calc(100vh - var(--header-h)); }
+.thankyou-heading {
+  font-size: clamp(22px, 4.5vw, 36px);
+  font-weight: 900;
+  color: var(--green);
+  margin: 0 auto 20px;
+  line-height: 1.4;
+  text-align: center;
+}
+.thankyou-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 180px;
+  margin: 16px auto 24px;
+  color: var(--green);
+}
+.thankyou-divider::before,
+.thankyou-divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--green);
+}
+.thankyou-divider .chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 10px;
+  margin: 0 4px;
+  color: var(--green);
+  flex: none;
+}
+.sp-only { display: inline; }
+@media (min-width: 768px) {
+  .sp-only { display: none; }
+}
+
+.thankyou-name { font-weight: 700; color: var(--green); margin: 0 0 16px; }
+.thankyou-body { font-size: 14px; color: #444; max-width: 480px; margin: 0 auto 40px; line-height: 1.9; }
+.thankyou-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  max-width: 560px;
+  margin: 0 auto 30px;
+}
+.thankyou-card h2 { font-size: 19px; font-weight: 900; margin: 0 0 20px; line-height: 1.5; }
+.thankyou-card p { font-size: 13px; color: #444; margin: 0 0 16px; line-height: 1.8; }
+
+.highlight-yellow {
+  background: linear-gradient(transparent 90%, #fff0b3 90%);
+  display: inline;
+}
+
+/* Hide raw phone number elements on mobile by default */
+.thankyou-card .phone-cta { display: none; align-items: center; gap: 14px; margin: 16px auto 4px; color: var(--green); }
+.phone-icon {
+  width: 72px;
+  height: 46px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+}
+.phone-icon::after { display: none; }
+.phone-icon.illust svg { width: 100%; height: 100%; display: block; }
+.phone-number { font-size: 30px; font-weight: 900; }
+.thankyou-card .phone-hours { display: none; font-size: 12px; color: #888; margin: 2px 0 8px; }
+
+/* Phone CTA Button — two-tone green pill (mobile) */
+.btn-phone-cta {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 20px auto 0;
+  padding: 15px 20px;
+  border-radius: 50px;
+  background: var(--lime);
+  color: var(--green);
+  border: 2.5px solid var(--green);
+  font-weight: 700;
+  font-size: 18px;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-phone-cta:hover {
+  background: var(--green);
+  color: var(--white);
+}
+
+.back-home { max-width: 300px; margin: 20px auto 0; }
+
+.request-form { background: #fafafa; text-align: center; padding-top: 60px; padding-bottom: 60px; }
+.form-lead { font-size: 14px; color: #555; max-width: 420px; margin: 0 auto 10px; }
+.back-link { display: block; text-align: center; margin-top: 16px; font-size: 13px; color: var(--green); font-weight: 700; }
+.form-badge { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--green); border: none; box-shadow: none; outline: none; text-decoration: none; font-weight: 800; font-size: 13px; border-radius: 20px; padding: 6px 20px; margin-bottom: 20px; }
+.form-badge::before { content: "＼"; margin-right: 4px; font-weight: 800; }
+.form-badge::after { content: "／"; margin-left: 4px; font-weight: 800; }
+.meihen-form { max-width: 480px; margin: 30px auto 0; text-align: left; }
+.form-row { margin-bottom: 22px; }
+.form-row label { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.req, .opt { font-size: 10px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+.req { background: #ff5a5a; color: var(--white); }
+.opt { background: #ccc; color: var(--white); }
+.form-cols { display: flex; gap: 12px; }
+.form-cols-postal { align-items: center; }
+.postal-label { font-size: 13px; color: #666; white-space: nowrap; }
+input, select { width: 100%; height: 48px; border: 1px solid #ddd; border-radius: 10px; padding: 0 14px; font-size: 14px; background: var(--white); }
+input.full-width { margin-top: 10px; color: #999; }
+select { appearance: none; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.btn-submit { margin-top: 10px; height: 56px; font-size: 17px; }
+.form-disclaimer { font-size: 11px; color: #888; margin-top: 16px; line-height: 1.8; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+/* ==========================================================================
+   HubSpot Form Overrides
+   Scoped to #hubspot-form-container — no existing CSS is touched.
+   HubSpot renders as plain <form> (not iframe) when a target selector is used.
+   If it ever switches to iframe mode, these rules won't apply — styling must
+   then be done inside HubSpot's own form editor. Flag this to the client.
+   ========================================================================== */
+#hubspot-form-container {
+  max-width: 520px;
+  margin: 30px auto 0;
+  text-align: left;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 40px 32px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+}
+#hubspot-form-container .hs-form-field { margin-bottom: 16px; }
+#hubspot-form-container .hs-form-field > label { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: var(--black); }
+#hubspot-form-container .hs-form-required { color: #ff5a5a; font-size: 10px; margin-left: 4px; }
+#hubspot-form-container .hs-input,
+#hubspot-form-container input[type="text"],
+#hubspot-form-container input[type="email"],
+#hubspot-form-container input[type="tel"],
+#hubspot-form-container input[type="number"],
+#hubspot-form-container select,
+#hubspot-form-container textarea {
+  width: 100%; height: 48px; border: 1px solid #ddd; border-radius: 10px;
+  padding: 0 14px; font-size: 14px; background: var(--white); color: var(--black);
+  font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  box-sizing: border-box; -webkit-appearance: none; appearance: none; transition: border-color 0.15s ease;
+}
+#hubspot-form-container textarea.hs-input { height: auto; min-height: 100px; padding: 12px 14px; resize: vertical; }
+#hubspot-form-container .hs-input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,159,66,.12); }
+#hubspot-form-container select.hs-input { background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E") no-repeat right 16px center; }
+#hubspot-form-container input[type="checkbox"],
+#hubspot-form-container input[type="radio"] { width: auto; height: auto; border-radius: 3px; padding: 0; flex: none; }
+#hubspot-form-container .hs-button,
+#hubspot-form-container input[type="submit"] {
+  display: block; width: 100%; height: 56px; margin-top: 10px; padding: 0 20px;
+  border-radius: 14px; border: none; background: var(--green); color: var(--white);
+  font-weight: 700; font-size: 17px; text-align: center; cursor: pointer;
+  font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  box-sizing: border-box; -webkit-appearance: none; appearance: none; transition: background 0.15s ease;
+}
+#hubspot-form-container .hs-button:hover,
+#hubspot-form-container input[type="submit"]:hover { background: var(--green-dark); }
+#hubspot-form-container .hs-error-msgs { list-style: none; margin: 6px 0 0; padding: 0; }
+#hubspot-form-container .hs-error-msg { font-size: 12px; color: #ff5a5a; font-weight: 500; }
+#hubspot-form-container .hs-input.invalid.error { border-color: #ff5a5a; }
+#hubspot-form-container .hs_submit { margin-top: 10px; }
+#hubspot-form-container .actions { padding: 0; }
+#hubspot-form-container .legal-consent-container { font-size: 11px; color: #888; line-height: 1.8; margin-top: 16px; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer { background: #1b212f; color: var(--white); text-align: center; padding-bottom: 90px; }
+.site-footer .section-inner { padding: 50px 20px 30px; }
+.footer-links { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 30px 0; text-align: center; max-width: 100%; margin-left: auto; margin-right: auto; }
+.footer-links a { font-size: 14px; color: var(--white); opacity: 1; text-decoration: none; }
+.copyright { font-size: 12px; opacity: 1; color: var(--white); margin: 0; }
+
+/* Mobile footer: links visible and stacked vertically, left-aligned */
+@media (max-width: 767px) {
+  .site-footer {
+    text-align: left;
+  }
+  .site-footer .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 24px 0;
+    padding: 0;
+    text-align: left;
+  }
+  .site-footer .footer-links a {
+    font-size: 14px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .copyright {
+    text-align: left;
+  }
+}
+
+/* Mobile sticky CTA */
+.mobile-cta-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--green); color: var(--white); text-align: center; padding: 16px; font-weight: 700; font-size: 15px; z-index: 90; }
+
+/* ==========================================================================
+   Responsive — Tablet
+   ========================================================================== */
+@media (min-width: 768px) {
+  .worry-cards { grid-template-columns: repeat(3, 1fr); }
+  .cost-cards { grid-template-columns: repeat(3, 1fr); }
+  .feature-blocks { grid-template-columns: repeat(3, 1fr); }
+  .service-blocks { grid-template-columns: repeat(3, 1fr); }
+  .cta-buttons { flex-direction: row; max-width: 500px; }
+  .btn-primary, .btn-secondary { flex: 1; }
+}
+
+/* ==========================================================================
+   Responsive — Desktop (Figma "PC" frame behavior)
+   - page background becomes lime #b4ee64 with soft ambient shading
+   - header: lime bg / green wordmark / white pill CTA
+   - split-screen: left fixed panel + right scrollable LP panel
+   ========================================================================== */
+@media (min-width: 1024px) {
+  :root { --header-h: 80px; }
+  html, body { height: 100%; }
+  body { background-color: var(--lime); background-image: radial-gradient(ellipse 900px 520px at 15% 8%, rgba(0,0,0,.05), transparent 60%), radial-gradient(ellipse 1000px 600px at 85% 38%, rgba(255,255,255,.18), transparent 62%), radial-gradient(ellipse 900px 520px at 20% 72%, rgba(0,0,0,.05), transparent 60%), radial-gradient(ellipse 1000px 600px at 80% 100%, rgba(255,255,255,.18), transparent 62%); background-attachment: fixed; }
+  .site-header { background: var(--green); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .site-header.is-scrolled { background: var(--white); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .site-header.is-scrolled .logo { color: var(--green); }
+  .logo { color: var(--white); }
+  .btn-outline-small { background: var(--white); border: 1px solid var(--green); color: var(--green); font-size: 16px; padding: 10px 28px; border-radius: 14px; }
+  .header-inner { padding: 0 48px; max-width: 1440px; }
+  main { padding-top: 0; }
+  .page-shell { display: flex; align-items: stretch; justify-content: center; gap: clamp(40px, 14vw, 201px); padding: 0 clamp(20px, 13.7vw, 197px); box-sizing: border-box; margin-top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; }
+  .side-panel { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; position: sticky; top: 0; height: 100%; min-width: 0; }
+  .side-panel-inner { text-align: center; }
+  .side-logo { width: 300px; height: 76px; margin: 0 auto 28px; font-size: 30px; font-weight: 900; color: var(--green); }
+  .side-people { width: 380px; height: 190px; margin: 0 auto; font-size: 3.4rem; }
+  .lp-scroll { flex: 0 0 375px; max-width: 375px; height: 100%; overflow-y: auto; overflow-x: hidden; background: var(--white); box-shadow: 0 0 50px rgba(0,0,0,.10); border-radius: 32px; scrollbar-width: none; -ms-overflow-style: none; }
+  .lp-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  .worry-cards { grid-template-columns: 1fr; }
+  .cost-cards { grid-template-columns: 1fr; }
+  .feature-blocks { grid-template-columns: 1fr; }
+  .service-blocks { grid-template-columns: 1fr; }
+  .choice-cards { grid-template-columns: 1fr; }
+  .mobile-cta-bar { display: none; }
+  .site-footer { padding-bottom: 30px; }
+  .footer-links { flex-direction: row; justify-content: center; gap: 40px; margin-bottom: 40px; }
+  .section-inner { padding: 60px 24px; }
+
+  /* Thank-you page desktop layout adjustments */
+  .thankyou-divider {
+    max-width: 360px;
+    margin: 24px auto 30px;
+  }
+  .thankyou-divider .chevron {
+    width: 24px;
+    height: 14px;
+    margin: 0 8px;
+  }
+  .thankyou-card {
+    max-width: 760px;
+    padding: 50px 60px;
+  }
+  .thankyou-card .phone-cta {
+    display: inline-flex;
+  }
+  .thankyou-card .phone-hours {
+    display: block;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .thankyou-card .btn-phone-cta {
+    display: none;
+  }
+  .thankyou {
+    padding-top: 100px;
+  }
+}
+
+/* Wide desktop */
+@media (min-width: 1400px) {
+  .side-logo { width: 340px; height: 86px; font-size: 38px; }
+  .side-people { width: 440px; height: 220px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資料請求フォーム｜名義変更はメイヘン</title>
+<meta name="description" content="メイヘンの資料請求フォーム。1分で完了、無料でパンフレットと申込書類をお届けします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="other.css">
+</head>
+<body class="form-page">
+
+<!-- ヘッダー -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">メイヘン</a>
+    <a href="tel:0120640723" class="btn-outline-small">電話で相談</a>
+  </div>
+</header>
+
+<main>
+  <section class="request-form" id="form">
+    <div class="section-inner">
+      <div class="form-badge">1分で完了</div>
+      <h1 class="section-heading">資料請求フォーム</h1>
+      <p class="form-lead"></p>
+
+      <!-- HubSpot form mounts here -->
+      <div id="hubspot-form-container"></div>
+
+      <p class="form-disclaimer">
+        資料請求するボタンを押すと当社のプライバシーポリシーに同意したものとみなされます。また、ご入力いただいたメールアドレスに、当社から、サービスに関するご案内等の目的でメール等をお送りいたします。あらかじめご了承ください。
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner">
+    <ul class="footer-links">
+      <li><a href="#">運営会社</a></li>
+      <li><a href="#">特定商取引法に関する表記</a></li>
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="#">情報セキュリティ方針</a></li>
+      <li><a href="#">お問合せフォーム</a></li>
+      
+    </ul>
+    <p class="copyright">© AGE technologies, inc.</p>
+  </div>
+</footer>
+
+<script src="other.js"></script>
+
+<!-- HubSpot Embed — STAGING formId -->
+<!-- TODO: swap to production formId before final delivery: 94b3fc2a-65a8-4324-b75a-de949dfa02c1 -->
+<script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
+<script>
+  hbspt.forms.create({
+    portalId: "20744633",
+    // STAGING formId — swap for production formId before going live:
+    // Production formId: 94b3fc2a-65a8-4324-b75a-de949dfa02c1
+    formId: "64f98d53-b7e6-49c1-b020-059a7b40aa4b",
+    region: "na1",
+    target: "#hubspot-form-container",
+    onFormSubmitted: function() {
+      window.location.href = "thanks.html";
+    }
+  });
+</script>
+
+<!-- HubSpot fallback redirect via postMessage (covers iframe-mode too) -->
+<script>
+  window.addEventListener("message", function(event) {
+    if (
+      event.data &&
+      event.data.type === "hsFormCallback" &&
+      event.data.eventName === "onFormSubmitted"
+    ) {
+      window.location.href = "thanks.html";
+    }
+  });
+</script>
+
+</body>
+</html>

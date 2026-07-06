@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相続した実家どうする？｜名義変更はメイヘン</title>
+<meta name="description" content="相続した実家の名義変更に特化したサービス「メイヘン」。安心の一律料金、最短でスムーズな名義変更をサポートします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ヘッダー（常時固定 / Figma注記「ヘッダーは固定」） -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">メイヘン</a>
+    <a href="form.html" class="btn-outline-small">資料請求</a>
+  </div>
+</header>
+
+<!--
+  デスクトップでは画面を左右に分割：
+  左＝メイヘンのロゴ＋イラストを画面中央に固定表示（スクロールしない）
+  右＝スマホ幅のLPを独立スクロール
+  （Figma注記：「画面の中央にメイヘンとイラストがあり続ける形が理想です。
+  波は動かず、右のLPの部分だけスクロールできるイメージです。」）
+-->
+<div class="page-shell">
+
+  <aside class="side-panel" aria-hidden="true">
+    <div class="side-panel-inner">
+      <div class="side-logo illust"><img src="assets/logo-mark-full.png" alt="メイヘン ロゴ"></div>
+      <div class="side-people illust"><img src="assets/illust-people-four.png" alt="人物イラスト（4名）"></div>
+    </div>
+  </aside>
+
+  <div class="lp-scroll" id="lpScroll">
+    <main>
+
+  <!-- ============ HERO (MV) ============ -->
+
+  <section class="mv" id="mv">
+    <div class="mv-badge">親の家を相続した方へ</div>
+    <div class="mv-inner">
+      <h1 class="mv-heading">
+        <span class="line1"><span class="txt-lg">相続</span><span class="txt-md">した</span><span class="txt-lg accent-lime">実家</span></span>
+        <span class="line2">どうする？</span>
+      </h1>
+      <p class="mv-sub">
+        親から受け継いだ実家。<br>
+        手をつけられないまま、<br>
+        <span class="accent-lime">時間だけが過ぎていっていませんか？</span>
+      </p>
+
+      <div class="mv-illustration illust"><img src="assets/illust-house.png" alt="実家の家イラスト"></div>
+
+      <div class="mv-scroll">
+        <span class="scroll-line"></span>
+        <span class="scroll-text">Scroll</span>
+      </div>
+    </div>
+
+    <div class="mv-people">
+      <div class="illust people-ph"><img src="assets/illust-person-quiet.png" alt="人物イラスト（左）"></div>
+      <div class="illust people-ph"><img src="assets/illust-person-considering.png" alt="人物イラスト（右）"></div>
+    </div>
+
+  </section>
+
+  <!-- ============ とは？ (service intro) ============ -->
+  <section class="about-service" id="about">
+    <svg class="wave-svg wave-green" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,4 C15,6 25,9 40,12 C60,16 80,4 110,10 C150,18 170,58 220,68 C270,78 315,70 375,35 L375,0 L0,0 Z"></path></svg>
+    <div class="section-inner">
+      <div class="meihen-logo-mark illust"><img src="assets/logo-mark-full.png" alt="メイヘン ロゴ"></div>
+      <h2 class="about-heading">とは？</h2>
+      <p class="about-lead">
+        相続した実家の<span class="accent-green">名義変更</span>に<br>
+        特化したサービスです！
+      </p>
+
+      <ul class="pill-list">
+        <li class="pill-card">
+          <span class="illust pill-icon"><img src="assets/icon-people-check.png" alt="アイコン"></span>
+          <p>名義変更は<strong>手間なし</strong></p>
+        </li>
+        <li class="pill-card">
+          <span class="illust pill-icon"><img src="assets/icon-yen-circle.png" alt="アイコン"></span>
+          <p>安心の<strong>一律料金</strong></p>
+        </li>
+        <li class="pill-card">
+          <span class="illust pill-icon"><img src="assets/icon-house-hands.png" alt="アイコン"></span>
+          <p>最適な<strong>選択肢を</strong></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ お悩み (worries) ============ -->
+  <section class="worries" id="worries">
+    <svg class="wave-svg wave-lime" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,4 C15,6 25,9 40,12 C60,16 80,4 110,10 C150,18 170,58 220,68 C270,78 315,70 375,35 L375,0 L0,0 Z"></path></svg>
+    <div class="section-inner">
+      <div class="eyebrow">こんなことありませんか？</div>
+      <h2 class="section-heading worries-heading">
+        <span class="worries-heading-l1">相続した実家</span><br>
+        <span class="worries-heading-l2">こんなお悩みありませんか？</span>
+      </h2>
+
+      <div class="worry-cards">
+        <div class="worry-card">
+          <div class="illust worry-ph"><img src="assets/illust-vacant-house.png" alt="イラスト：空き家"></div>
+          <p>親の家が<strong>空き家</strong>のまま、<br>もう<strong>何年も経っている。</strong></p>
+        </div>
+        <div class="worry-card">
+          <div class="illust worry-ph"><img src="assets/illust-person-undecided.png" alt="イラスト：迷い"></div>
+          <p>使う予定はない...でも<strong>売っていい</strong><br><strong>のか、残すべきか</strong>決められない。</p>
+        </div>
+        <div class="worry-card">
+          <div class="illust worry-ph"><img src="assets/illust-procrastinate.png" alt="イラスト：書類"></div>
+          <p><strong>手続きが難しそう</strong>で、<br>つい後回しにしている</p>
+        </div>
+      </div>
+
+      <p class="worries-footer">まずは、<span class="accent-green">実家をどうしていくか</span><br><span class="accent-green">整理</span>していきましょう。</p>
+      <div class="mv-scroll worries-scroll">
+        <span class="scroll-line"></span>
+      </div>
+      <div class="worries-guide illust"><img src="assets/illust-person-thinking.png" alt="イラスト：アドバイスする人物"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3つの選択 ============ -->
+  <section class="choices" id="choices">
+    <svg class="wave-svg wave-white" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,4 C15,6 25,9 40,12 C60,16 80,4 110,10 C150,18 170,58 220,68 C270,78 315,70 375,35 L375,0 L0,0 Z"></path></svg>
+    <div class="section-inner">
+      <div class="eyebrow eyebrow-white">実家をどうするか</div>
+      <h2 class="section-heading heading-white choices-title"><span class="choices-title-num"></span><span class="choices-title-rest">つの選択</span></h2>
+
+      <div class="choice-cards">
+        <!-- 売る -->
+        <article class="choice-card">
+          <div class="choice-card-head">使う予定がない。現金化したい方に</div>
+          <h3 class="choice-title">売る</h3>
+          <div class="choice-tag choice-tag-good">良い点</div>
+          <ul class="check-list good">
+            <li>まとまった現金が手に入る</li>
+            <li>固定資産税や管理の手間から解放</li>
+            <li>現金は、兄弟で分けやすい</li>
+          </ul>
+          <div class="choice-tag choice-tag-bad">気をつけたい点</div>
+          <ul class="check-list bad">
+            <li>思い出のある家を手放すことに</li>
+            <li>親が認知症などの場合、成年後見制度の利用が必要になる</li>
+            <li>現金は、兄弟で分けやすい</li>
+          </ul>
+        </article>
+
+        <!-- 手放す -->
+        <article class="choice-card">
+          <div class="choice-card-head">売れない・とにかく負担を手放したい方に</div>
+          <h3 class="choice-title">手放す</h3>
+          <div class="choice-tag choice-tag-dark">主な手段は3つ</div>
+          <div class="method-panel">
+            <ol class="method-list">
+              <li>① 不動産会社に引き取ってもらう</li>
+              <li>② 国に返す（相続土地国庫帰属制度）</li>
+              <li>③ 相続放棄</li>
+            </ol>
+          </div>
+          <div class="choice-tag choice-tag-good">良い点</div>
+          <ul class="check-list good">
+            <li>維持費や管理の負担から解放</li>
+            <li>「使わない・売れない」家を整理できる</li>
+          </ul>
+          <div class="choice-tag choice-tag-bad">気をつけたい点</div>
+          <ul class="check-list bad">
+            <li>手段によって、条件も費用も大きく違う</li>
+            <li>国に返す方法は条件が厳しく、審査で通らないことも多い</li>
+            <li>相続放棄は原則「亡くなったことを知ってから3ヶ月以内」の手続きが必要</li>
+          </ul>
+        </article>
+
+        <!-- 空き家のまま残す -->
+        <article class="choice-card">
+          <div class="choice-card-head">思い出を残したい・将来使うかもの方に</div>
+          <h3 class="choice-title">空き家の<br>まま残す</h3>
+          <div class="choice-tag choice-tag-good">良い点</div>
+          <ul class="check-list good">
+            <li>思い出のある家を、手元に残せる</li>
+            <li>資産として持てる（将来住む・貸す）</li>
+          </ul>
+          <div class="choice-tag choice-tag-bad">気をつけたい点</div>
+          <ul class="check-list bad">
+            <li>固定資産税などの固定費が毎年かかる</li>
+            <li>老朽化による倒壊・火災の管理責任を負う</li>
+            <li>放置で「特定空き家」と判断されると、税金が最大6倍に</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 手続き喚起 ============ -->
+  <section class="urge" id="urge">
+    <svg class="wave-svg wave-green" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,4 C15,6 25,9 40,12 C60,16 80,4 110,10 C150,18 170,58 220,68 C270,78 315,70 375,35 L375,0 L0,0 Z"></path></svg>
+    <div class="section-inner urge-inner">
+      <p class="urge-lead">その前に、避けて通れない</p>
+      <div class="urge-badge">手続き</div>
+      <h2 class="urge-heading">不動産の<br>名義変更</h2>
+      <p class="urge-lead urge-lead-bottom">は、お済みですか？</p>
+      <div class="urge-card">
+        <p><strong>「売る・残す・手放す」</strong>どの選択肢を選ぶにも、<strong>実家の名義が亡くなったご両親のまま</strong>では、その先に進めません。</p>
+      </div>
+    </div>
+    <svg class="wave-svg wave-white" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,35 C60,70 110,78 160,68 C210,58 230,18 270,10 C300,4 320,16 340,12 C355,9 365,6 375,4 L375,100 L0,100 Z"></path></svg>
+  </section>
+
+  <!-- ============ 名義変更はメイヘン (1/3) ============ -->
+  <section class="deadline" id="deadline-1">
+    <h2 class="section-heading">そんなあなたに</h2>
+    <div class="meihen-logo-mark illust"><img src="assets/logo-mark-full.png" alt="メイヘン ロゴ"></div>
+    <p class="tagline"><span class="accent-green">名義変更</span>も<span class="accent-green">家</span>のことも ことも、<br><span class="accent-green">考えるのは早いほどいい。</span></p>
+
+    <div class="deadline-card">
+      
+      <div class="illust deadline-ph" aria-label="困っている人たちのイラスト">
+        <img src="assets/illust-people-four.png" alt="困っている人たちのイラスト">
+      </div>
+      <p class="deadline-note">名義変更の期限と、持ち続けるコストについて</p>
+    </div>
+  </section>
+
+  <!-- ============ 名義変更はメイヘン (2/3) ============ -->
+  <section class="deadline" id="deadline-2">
+    <div class="deadline-card" id="dead-2">
+      <div class="deadline-date">2027年3月末まで</div>
+      <p class="deadline-title"><span class="accent-green">名義変更</span>には<br>期限があります</p>
+      
+      <p class="deadline-detail">
+        2024年4月から相続登記は義務に。過去に相続した不動産も<span class="accent-green">2027年3月末が手続きの期限</span>で、正当な理由なく放置すると10万円以下の過料の対象になることがあります。
+      </p>
+
+      <div class="cost-cards">
+        <div class="cost-card">
+          <p class="cost-title">税金は、毎年かかる</p>
+          <p class="cost-body">誰も住まない家にも固定資産税は発生し続けます。払うだけで、何も生みません。</p>
+        </div>
+        <div class="cost-card">
+          <p class="cost-title">売値は、下がっていく</p>
+          <p class="cost-body">使わなくても建物は古くなります。傷むほど買い手は減り、価格も落ちます。</p>
+        </div>
+        <div class="cost-card">
+          <p class="cost-title">「特定空家」になると負担が大きい</p>
+          <p class="cost-body">管理不全と判断されると土地の優遇が外れ、固定資産税が最大6倍になることがあります。</p>
+        </div>
+      </div>
+    </div>
+    <svg class="wave-svg wave-lime wave-edge wave-edge-bottom" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,35 C60,70 110,78 160,68 C210,58 230,18 270,10 C300,4 320,16 340,12 C355,9 365,6 375,4 L375,100 L0,100 Z"></path></svg>
+  </section>
+
+  <!-- ============ 名義変更はメイヘン (3/3) ============ -->
+  <section class="deadline" id="deadline-3">
+    <p class="section-heading" style="margin-top:3rem;">名義変更も、その先も</p>
+    <div class="meihen-logo-mark illust"><img src="assets/logo-mark-full.png" alt="メイヘン ロゴ"></div>
+    <p class="omakase-text">にお任せ！</p>
+    <svg class="wave-svg wave-green wave-edge wave-edge-bottom" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,35 C60,70 110,78 160,68 C210,58 230,18 270,10 C300,4 320,16 340,12 C355,9 365,6 375,4 L375,100 L0,100 Z"></path></svg>
+  </section>
+
+  <!-- ============ フルサポートプラン (1/2) ============ -->
+  <section class="full-support" id="full-support-1">
+    <h2 class="section-heading heading-white">
+      不動産の名義変更から、<br>売却・引き取りまで。
+    </h2>
+    <p class="tagline">ぜんぶ、<span class="illust inline-ph"><img src="assets/logo-mark-mini.png" alt="メイヘン ロゴ"></span></p>
+
+    <div class="feature-blocks">
+      <div class="feature-block">
+        <h3>名義変更は手間なし！</h3>
+        <div class="illust feature-ph"><img src="assets/icon-handoff.png" alt="イラスト"></div>
+        <p>戸籍や不動産書類の収集代行、法務局への提出代行など、手続きをワンストップでサポート。</p>
+      </div>
+      <div class="feature-block">
+        <h3>安心の一律料金。</h3>
+        <div class="illust feature-ph"><img src="assets/icon-yen-outline.png" alt="イラスト"></div>
+        <p>司法書士なら20〜30万円が相場の手続きを、最安1.5万円〜の一律料金で。</p>
+      </div>
+      <div class="feature-block">
+        <h3>実家のその後もご相談ください！</h3>
+        <div class="illust feature-ph"><img src="assets/icon-house-care.png" alt="イラスト"></div>
+        <p>残すこと、売ること、手放すこと。相続専門の知識で最適な選択肢を広げ、ご実家の負担を軽減します。</p>
+      </div>
+    </div>
+
+    <!-- pricing card -->
+    <div class="pricing-card">
+      <div class="meihen-logo-mark illust small"><img src="assets/logo-mark-full.png" alt="メイヘン ロゴ"></div>
+      <p class="pricing-plan-name"><span class="accent-green">フルサポート</span>プラン</p>
+      <div class="pricing-amount">
+        <span class="badge-round">一律</span>
+        <span class="price-num">8.5</span><span class="price-unit">万円</span>
+        <span class="price-tax">(税込93,500円)</span>
+      </div>
+      <hr>
+      <p class="pricing-desc">戸籍や不動産書類の収集代行、法務局や銀行への提出代行など、手続きをワンストップで提供します。</p>
+    </div>
+
+    <div class="cta-buttons">
+      <a href="form.html" class="btn-primary">無料で資料を請求する</a>
+      <a href="tel:0120640723" class="btn-secondary">電話で相談する</a>
+    </div>
+
+    <button class="accordion-toggle" id="notCoveredToggle" aria-expanded="false">
+      メイヘンが対応できないこと <span class="chev">▼</span>
+    </button>
+    <div class="accordion-panel" id="notCoveredPanel" hidden>
+      <p>対応エリアや案件によっては、個別にご案内する場合がございます。詳しくはお問い合わせください。</p>
+    </div>
+    <svg class="wave-svg wave-lime wave-edge wave-edge-bottom" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,35 C60,70 110,78 160,68 C210,58 230,18 270,10 C300,4 320,16 340,12 C355,9 365,6 375,4 L375,100 L0,100 Z"></path></svg>
+  </section>
+
+  <!-- ============ フルサポートプラン (2/2) ============ -->
+  <section class="full-support" id="full-support-2">
+    <p class="section-heading section-heading-dark" style="margin-top:3rem;">名義を移した後も<span class="illust inline-ph"><img src="assets/logo-mark-full.png"  alt="メイヘン ロゴ"></span></p>
+
+    <p class="closing-note">名義変更はゴールではなくスタート。 <span class="accent-green">「売る」も「手放す」も</span><br>登記が済んだらそのままメイヘンにご相談いただけます。</p>
+
+    <div class="service-blocks">
+      <div class="service-block">
+        <span class="service-eyebrow">売りたい方へ</span>
+        <h3 class="head-3"><span class="illust inline-ph"><img src="assets/logo-mark-mini.png" alt="メイヘン ロゴ"></span><span class="service-h3-sub"></span>の不動産売却</h3>
+        <p>独自の不動産ネットワークから買い手を探し、売却までサポートします。</p>
+        <div class="service-note">
+          まずは無料査定から。資料請求フォームにて、ご実家のご住所の入力欄がございますので、ご入力ください。
+        </div>
+        <a href="form.html" class="btn-primary btn-block">無料で資料を請求する</a>
+      </div>
+      <div class="service-block">
+        <span class="service-eyebrow">手放したい方へ</span>
+        <h3 class="head-3"><span class="illust inline-ph"><img src="assets/logo-mark-mini.png" alt="メイヘン ロゴ"></span><span class="service-h3-sub"></span>の不動産引き取り</h3>
+        <p>他の不動産会社で売れないと言われた実家を、メイヘンが引き取ります。</p>
+        <div class="service-note">
+          まずは無料査定から。資料請求フォームにて、ご実家のご住所の入力欄がございますので、ご入力ください。
+        </div>
+        <a href="form.html" class="btn-primary btn-block">無料で資料を請求する</a>
+      </div>
+      <div class="service-block">
+        <span class="service-eyebrow">すぐに現金化したい方へ</span>
+        <h3 class="head-3"><span class="illust inline-ph"><img src="assets/logo-mark-mini.png" alt="メイヘン ロゴ"></span><span class="service-h3-sub"></span>の不動産買取</h3>
+        <p>あなたの不動産を即日買取。最短で1~2週間で現金化可能。</p>
+        <div class="service-note">
+          まずは無料査定から。資料請求フォームにて、ご実家のご住所の入力欄がございますので、ご入力ください。
+        </div>
+        <a href="form.html" class="btn-primary btn-block">無料で資料を請求する</a>
+      </div>
+    </div>
+
+    <div class="final-cta-illustration illust"><img src="assets/illust-consultation.png" alt="相談イラスト"></div>
+  </section>
+
+  <!-- ============ 始め方 ============ -->
+  <section class="how-to-start" id="how-to-start">
+    <div class="section-inner">
+      <h2 class="section-heading"><span class="illust inline-ph"><img src="assets/logo-mark-mini.png" alt="メイヘン ロゴ"></span>の始め方</h2>
+
+      <ol class="steps">
+        <li class="step">
+          <h3><span class="step-h3-lead">まずは</span><span class="step-h3-accent">無料請求！</span></h3>
+          <hr class="step-divider">
+          <p>パンフレットとあわせて、申込書類もお届けします。</p>
+          <a href="form.html" class="btn-primary btn-block">無料で資料を請求する</a>
+        </li>
+        <li class="step">
+          <h3>書類を記入</h3>
+          <hr class="step-divider">
+          <p>家族を代表して、メールなどに対応していただける方が、お申込ください。</p>
+        </li>
+        <li class="step">
+          <h3>ポストに投函</h3>
+          <hr class="step-divider">
+          <p>返信用封筒に入れてポストに投函してください。当社に届きましたら、1営業日以内にメールにてご連絡いたします。</p>
+        </li>
+        <li class="step">
+          <h3>これで申込は完了！</h3>
+          <hr class="step-divider">
+          <p>あとはメールやお客様専用サイトでの案内に従うだけ！</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ よくある質問 ============ -->
+  <section class="faq" id="faq">
+    <div class="section-inner">
+      <h2 class="section-heading">よくある質問</h2>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>サービス料金は、本当に一律？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>はい。フルサポートプランは8.5万円（税込93,500円）の一律料金でご案内しています。物件の状況によって費用が変動することはありません。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>サービス料金以外に、かかる費用はある？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>登録免許税や戸籍謄本の発行手数料など、実費として発生する法定費用は別途必要です。詳細はお見積り時にご案内します。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>料金はいつ支払えばいい？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>お申込み後、必要書類が揃った時点でのお支払いとなります。詳しくは担当者よりご案内いたします。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>家族が離れて暮らしているけど申し込んでもいい？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>問題ございません。オンラインと郵送でお手続きが完結しますので、離れて暮らすご家族でもご利用いただけます。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>名義人がかなり前に亡くなったけど、今から手続きできますか？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>はい、可能です。数十年前に相続が発生したケースにも対応しておりますので、まずはご相談ください。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>山林や畑がたくさんあるけど、料金は変わらない？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>筆数や地目が多い場合は別途お見積りとなる場合がございます。まずは資料請求または無料相談でご確認ください。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>いくつかの都道府県に分かれた不動産を手続きしたい<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>全国の法務局に対応しておりますので、複数の都道府県にまたがる不動産もまとめてご相談いただけます。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>相続人（奥様、旦那様、お子様など）が亡くなっているけど、一律料金？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>数次相続など複雑なケースも一律料金の範囲で対応しております。詳細は個別にご確認ください。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>遺言書を利用できますか？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>遺言書がある場合の名義変更にも対応しております。内容に応じて必要書類が異なりますのでご相談ください。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>祖父母の代から名義変更していない土地をお願いしたい<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>数世代にわたって未登記の土地も、順を追って整理しながら手続きを進められますのでご安心ください。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>日中は時間がなくて、手続きを進められない<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>書類のやり取りはメールと郵送で完結しますので、お仕事などでお忙しい方でもすき間時間で進められます。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>申込から手続き完了までどれくらいかかる？<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>案件の内容によりますが、書類が揃ってからおおよそ1〜2ヶ月程度が目安です。詳しくはお問い合わせください。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>他の相続人との話し合いを助けてほしい<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>専門スタッフが第三者の立場から、必要な資料の整理や進め方についてアドバイスいたします。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="q-badge">Q</span>相続税がかかるか教えてほしい<span class="chev">▼</span></button>
+          <div class="faq-a" hidden><p>相続税の試算については提携の税理士をご紹介することも可能です。まずはお気軽にご相談ください。</p></div>
+        </div>
+      </div>
+      <svg class="wave-svg wave-green wave-edge wave-edge-bottom" viewBox="0 0 375 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,35 C60,70 110,78 160,68 C210,58 230,18 270,10 C300,4 320,16 340,12 C355,9 365,6 375,4 L375,100 L0,100 Z"></path></svg>
+    </div>
+  </section>
+
+  <!-- ============ 訴求 (final CTA) ============ -->
+  <section class="final-cta" id="final-cta">
+    <div class="section-inner">
+      <h2 class="final-cta-heading"><span class="line1"><span class="accent-lime">実家</span>のこと、</span>まずは話してみませんか？</h2>
+      <p class="final-cta-body">
+        何から始めればいいか、一緒に整理します。決めるのは、そのあとで大丈夫。<br>
+        相談も資料請求も無料です。
+      </p>
+      <div class="cta-buttons">
+        <a href="form.html" class="btn-primary">無料で資料を請求する</a>
+        <a href="tel:0120640723" class="btn-secondary">電話で相談する</a>
+      </div>
+    </div>
+  </section>
+
+ 
+
+    </main>
+
+    <!-- ============ フッター ============ -->
+    <footer class="site-footer">
+      <div class="section-inner">
+        <div class="meihen-logo-mark illust small"><img src="assets/logo-mark-full.png" alt="メイヘン ロゴ"></div>
+        <ul class="footer-links">
+          <li><a href="#">運営会社</a></li>
+          <li><a href="#">特定商取引法に関する表記</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">情報セキュリティ方針</a></li>
+          <li><a href="#">お問合せフォーム</a></li>
+          <li><a href="#">公式note</a></li>
+        </ul>
+        <p class="copyright">© AGE technologies, inc.</p>
+      </div>
+    </footer>
+
+  </div><!-- /.lp-scroll -->
+</div><!-- /.page-shell -->
+
+<a href="form.html" class="mobile-cta-bar">資料請求する</a>
+
+<script src="main.js"></script>
+</body>
+</html>

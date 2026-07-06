@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資料請求ありがとうございます｜名義変更はメイヘン</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="other.css">
+</head>
+<body class="form-page thanks-page">
+
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">メイヘン</a>
+  </div>
+</header>
+
+<main>
+  <section class="thankyou" id="thankyou">
+    <div class="section-inner">
+      <h1 class="thankyou-heading">
+        資料請求<br class="sp-only">ありがとうございます
+      </h1>
+      <div class="thankyou-divider">
+        <span class="chevron">
+          <svg viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 2L12 12L22 2" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <p class="thankyou-name" id="thankyouName" hidden></p>
+
+      <p class="thankyou-body">
+        受付完了メールをご確認ください。お届け先を確認できます。<br>
+        資料は通常、3営業日以内にお届けします。到着までしばらくお待ちください。
+      </p>
+
+      <div class="thankyou-card">
+        <h2>資料が届くのを待つ間に、<br><span class="highlight-yellow">手続きの不安を解消しませんか？</span></h2>
+        <p>
+          「これからどんな手続きが必要？」「少し不安なことがある…」<br>
+          そんな時は、ぜひ一度私たちにお電話ください。専門スタッフがわかりやすくお答えします。
+        </p>
+        <p>
+          お電話口で「さっき資料を請求したんです」とだけ言っていただければ、<br>
+          あとは私たちがスムーズにご案内いたします！
+        </p>
+
+        <a href="tel:0120640723" class="phone-cta">
+          <span class="illust phone-icon" aria-label="フリーダイヤルアイコン">
+            <svg viewBox="0 0 72 46" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <rect width="72" height="46" rx="10" fill="#009f42"/>
+              <circle cx="22" cy="22" r="10" stroke="white" stroke-width="3"/>
+              <circle cx="22" cy="22" r="4.5" fill="white"/>
+              <circle cx="50" cy="22" r="10" stroke="white" stroke-width="3"/>
+              <circle cx="50" cy="22" r="4.5" fill="white"/>
+              <line x1="32" y1="22" x2="40" y2="22" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              <!-- registered trademark mark -->
+              <text x="64" y="43" font-size="7" fill="white" font-family="sans-serif" font-weight="700">®</text>
+            </svg>
+          </span>
+          <span class="phone-number">0120-640-723</span>
+        </a>
+        <p class="phone-hours">平日10:00〜18:00</p>
+        <a href="tel:0120640723" class="btn-phone-cta btn-block">電話で相談する</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner">
+    <ul class="footer-links">
+      <li><a href="#">運営会社</a></li>
+      <li><a href="#">特定商取引法に関する表記</a></li>
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="#">情報セキュリティ方針</a></li>
+      <li><a href="#">お問合せフォーム</a></li>
+    </ul>
+    <p class="copyright">© AGE technologies, inc.</p>
+  </div>
+</footer>
+
+<script src="other.js"></script>
+<script>
+  // If we arrived from form.html with a name param, greet the applicant.
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name');
+  if (name) {
+    const el = document.getElementById('thankyouName');
+    el.textContent = name + ' 様、お手続きありがとうございます。';
+    el.hidden = false;
+  }
+</script>
+</body>
+</html>
